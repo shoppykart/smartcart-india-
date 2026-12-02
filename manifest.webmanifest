@@ -1,12 +1,12 @@
 {
   "name": "SmartCart India",
   "short_name": "SmartCart",
-  "description": "Compare local shop prices, build a smart basket and get price-drop alerts.",
+  "description": "Curated products delivered to your door. Cash on Delivery.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101c2a",
-  "theme_color": "#101c2a",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
