@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:30px;border-top:
 <section class="view" id="v-login"><div class="panel auth"><h2>Welcome</h2><div class="tabs"><button id="tIn" class="on" type="button">Sign in</button><button id="tUp" type="button">Create account</button></div>
 <form id="lf"><div id="upF" hidden><label>Full name</label><input id="ln" maxlength="80" autocomplete="name"><label>Phone</label><input id="lph" inputmode="tel" maxlength="14" autocomplete="tel"></div><label>Email</label><input id="le" type="email" required autocomplete="username"><label>Password</label><input id="lp" type="password" required minlength="6" autocomplete="current-password"><div class="cm" id="lerr" style="min-height:22px;margin-top:8px"></div><button class="btn" id="lbtn" style="width:100%">Sign in</button><p style="text-align:center"><a class="cm" href="#" id="fg">Forgot password?</a></p></form></div></section>
 <section class="view" id="v-account"><div class="sec" style="margin-top:0"><h2>My Account</h2><button class="btn o s" id="lo">Sign out</button></div><div class="panel"><div id="me" class="cm"></div></div><div class="sec"><h2 style="font-size:26px">My orders</h2></div><div id="mo"></div></section>
-<section class="view" id="v-admin"><div class="adm"><div class="side"><button id="a1" class="on">Products</button><button id="a2">Orders <span class="cnt" id="nb" hidden></span></button><button id="a3">Posters</button></div><div>
+<section class="view" id="v-admin"><div class="adm"><div class="side"><button id="a1" class="on">Products</button><button id="a2">Orders <span class="cnt" id="nb" hidden></span></button><button id="a3">Posters</button><button id="a4">Sign out</button></div><div>
 <div id="ap1"><div class="panel"><h3 id="ptitle">Add product</h3><form id="pf"><input type="hidden" id="pid"><label>Name</label><input id="pn" required maxlength="120"><div class="f2"><div><label>Category</label><input id="pc" list="cl" required maxlength="40"><datalist id="cl"></datalist></div><div><label>Brand (optional)</label><input id="pb" maxlength="60"></div></div><div class="f2"><div><label>Size / Pack / Variant</label><input id="pv" maxlength="80" placeholder="e.g. 500 ml, Size M, 128 GB"></div><div><label>Delivery charge ₹ (0 = free)</label><input id="pdl" type="number" min="0" step="0.01" value="0"></div></div><label>Photos (up to 6 · each auto-reduced to under 70 KB)</label><input id="pp" type="file" accept="image/*" multiple><div id="pimgs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div><div class="cm" id="pnote"></div><div class="f2"><div><label>Price ₹</label><input id="pr" type="number" min="1" step="0.01" required></div><div><label>MRP ₹ (optional)</label><input id="pm" type="number" min="1" step="0.01"></div></div><label>Description</label><textarea id="pd2" maxlength="800"></textarea><label><input type="checkbox" id="ps" checked style="width:auto"> In stock</label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="psave">Save</button><button type="button" class="btn o" id="pcl">Clear</button></div></form></div><div id="plist"></div></div>
 <div id="ap2" hidden><div id="olist"></div></div>
 <div id="ap3" hidden><div class="panel"><h3 id="btitle">Add poster</h3><p class="cm">Home page par slider mein dikhega — Sale, Offer ya New Launch ke liye.</p><div id="bprev"></div>
@@ -74,7 +74,7 @@ const SB="https://cqukcslzdylshfcdgzmi.supabase.co",KEY="sb_publishable_XXebhhe9
 const db=window.supabase.createClient(SB,KEY),$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
-let prods=[],cat="",user=null,mode="in",cart={};try{cart=JSON.parse(localStorage.getItem("mk_cart")||"{}")}catch{}
+let justNow=false,prods=[],cat="",user=null,mode="in",cart={};try{cart=JSON.parse(localStorage.getItem("mk_cart")||"{}")}catch{}
 const isAdmin=()=>user?.email===ADMIN;
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2800)}
 const pic=p=>p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:"✦";
@@ -112,20 +112,22 @@ cart={};save();$("dno").textContent="#"+no;location.hash="#/done"};
 /* auth */
 function setMode(m){mode=m;$("tIn").classList.toggle("on",m==="in");$("tUp").classList.toggle("on",m==="up");$("upF").hidden=m==="in";$("lbtn").textContent=m==="in"?"Sign in":"Create account";$("lp").autocomplete=m==="in"?"current-password":"new-password";$("lerr").textContent=""}
 $("tIn").onclick=()=>setMode("in");$("tUp").onclick=()=>setMode("up");
-$("lf").onsubmit=async e=>{e.preventDefault();const b=$("lbtn"),er=$("lerr");er.style.color="var(--bad)";er.textContent="";b.disabled=true;const email=$("le").value.trim(),password=$("lp").value;
-if(mode==="in"){const{error}=await db.auth.signInWithPassword({email,password});if(error)er.textContent="Wrong email or password"}
-else{const{data,error}=await db.auth.signUp({email,password,options:{data:{name:$("ln").value.trim(),phone:$("lph").value.trim()}}});if(error)er.textContent=error.message;else if(!data.session){er.style.color="var(--ok)";er.textContent="Check your email to confirm, then sign in."}}
+$("lf").onsubmit=async e=>{e.preventDefault();const b=$("lbtn"),er=$("lerr");er.style.color="var(--bad)";er.textContent="";b.disabled=true;const email=$("le").value.trim(),password=$("lp").value;justNow=true;if(email.toLowerCase()===ADMIN)sessionStorage.mkAdm="1";
+if(mode==="in"){const{error}=await db.auth.signInWithPassword({email,password});if(error){er.textContent="Wrong email or password";justNow=false;sessionStorage.removeItem("mkAdm")}}
+else{sessionStorage.removeItem("mkAdm");const{data,error}=await db.auth.signUp({email,password,options:{data:{name:$("ln").value.trim(),phone:$("lph").value.trim()}}});if(error)er.textContent=error.message;else if(!data.session){er.style.color="var(--ok)";er.textContent="Check your email to confirm, then sign in."}}
 b.disabled=false};
 $("fg").onclick=async e=>{e.preventDefault();const em=$("le").value.trim();if(!em)return $("lerr").textContent="Enter your email first";const{error}=await db.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});toast(error?error.message:"Reset link sent to your email")};
 $("lo").onclick=()=>db.auth.signOut();
-db.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{user=s?.user||null;$("acc").textContent=user?"Account":"Sign in";$("acc").href=user?"#/account":"#/login";$("admL").hidden=!isAdmin();
-if(ev==="SIGNED_IN"){const n=sessionStorage.mkNext;sessionStorage.removeItem("mkNext");location.hash=isAdmin()?"#/admin":(n||"#/account")}
-else if(ev==="SIGNED_OUT"){location.hash="#/"}route()},0));
+db.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{user=s?.user||null;
+if(user&&isAdmin()&&!sessionStorage.mkAdm){db.auth.signOut();return}
+$("acc").textContent=user?"Account":"Sign in";$("acc").href=user?"#/account":"#/login";$("admL").hidden=!isAdmin();
+if(ev==="SIGNED_IN"&&justNow){justNow=false;const n=sessionStorage.mkNext;sessionStorage.removeItem("mkNext");location.hash=isAdmin()?"#/admin":(n||"#/account")}
+else if(ev==="SIGNED_OUT"){sessionStorage.removeItem("mkAdm");location.hash="#/"}route()},0));
 async function drawAccount(){const m=user.user_metadata||{};$("me").innerHTML=`<b style="color:var(--ink);font-size:18px">${esc(m.name||"Customer")}</b><br>${esc(user.email)}${m.phone?" · "+esc(m.phone):""}`;
 const{data,error}=await db.from("shop_orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});if(error){$("mo").innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
 $("mo").innerHTML=data.map(o=>`<div class="oc"><b>#${esc(o.order_no)}</b> <span class="st ${esc(o.status)}" style="float:right">${esc(o.status)}</span><div class="cm">${new Date(o.created_at).toLocaleString("en-IN")}</div><p>${(o.items||[]).map(i=>`${esc(i.name)} × ${i.qty}`).join(", ")}</p><b style="color:var(--gold2)">${money(o.total)}</b> <span class="cm">· ${esc(o.address)}, ${esc(o.city||"")} ${esc(o.pincode||"")}</span></div>`).join("")||'<div class="empty"><div class="e">📦</div>No orders yet.</div>'}
 /* admin */
-function atab(n){for(const i of[1,2,3]){$("ap"+i).hidden=n!==i;$("a"+i).classList.toggle("on",n===i)}if(n===3)drawBList()}$("a1").onclick=()=>atab(1);$("a2").onclick=()=>atab(2);$("a3").onclick=()=>atab(3);
+function atab(n){for(const i of[1,2,3]){$("ap"+i).hidden=n!==i;$("a"+i).classList.toggle("on",n===i)}if(n===3)drawBList()}$("a1").onclick=()=>atab(1);$("a2").onclick=()=>atab(2);$("a3").onclick=()=>atab(3);$("a4").onclick=()=>db.auth.signOut();
 let imgs=[];
 function drawImgs(){$("pimgs").innerHTML=imgs.map((u,i)=>`<div style="position:relative"><img src="${esc(u)}" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:12px"><button type="button" data-ri="${i}" class="btn d s" style="position:absolute;top:3px;right:3px;padding:0 8px;background:#0b0b10cc">×</button></div>`).join("")}
 $("pimgs").onclick=e=>{const b=e.target.closest("[data-ri]");if(b){imgs.splice(+b.dataset.ri,1);drawImgs()}};
