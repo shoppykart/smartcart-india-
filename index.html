@@ -102,7 +102,7 @@ if(v==="login"&&user)v=isAdmin()?"admin":"account";
 document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));scrollTo(0,0);if(v==="shop"&&a){cat=decodeURIComponent(a);drawCats();drawShop()}
 if(v==="p")drawP(a);if(v==="cart")drawCart();if(v==="checkout")drawCheckout();if(v==="account")drawAccount();if(v==="order")drawOrder(a);if(v==="admin"){drawAdminList();loadOrders();drawBList()}}
 addEventListener("hashchange",route);
-async function load(){loadBanners();const{data,error}=await db.from("shop_products").select("*").order("created_at",{ascending:false});if(error){$("grid").innerHTML='<div class="empty">Products could not load. Run setup.sql first.</div>';return}prods=data||[];drawCats();drawShop();drawFeat();if(location.hash.startsWith("#/p/"))drawP(location.hash.split("/")[2])}
+async function load(){loadBanners();const{data,error}=await db.from("shop_products").select("*").order("created_at",{ascending:false});if(error){$("grid").innerHTML='<div class="empty">Products could not load. Run setup.sql first.</div>';return}prods=data||[];cleanCart();drawCats();drawShop();drawFeat();if(location.hash.startsWith("#/p/"))drawP(location.hash.split("/")[2])}
 function drawFeat(){$("feat").innerHTML=prods.slice(0,4).map(card).join("")||'<div class="empty" style="grid-column:1/-1">New pieces arriving soon.</div>'}
 function drawCats(){fillLinks();const cs=[...new Set(prods.map(p=>p.category).filter(Boolean))];$("cats").innerHTML=['<button class="pill'+(cat?'':' on')+'" data-c="">All</button>',...cs.map(c=>`<button class="pill${c===cat?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`)].join("");$("cl").innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join("")}
 $("cats").onclick=e=>{const b=e.target.closest(".pill");if(b){cat=b.dataset.c;drawCats();drawShop()}};$("q").oninput=drawShop;
@@ -116,6 +116,7 @@ $("pd").onclick=e=>{const t=e.target.closest("[data-th]"),a=e.target.closest("[d
 $("pd").onchange=e=>{if(e.target.id==="vsel"&&curP){const v=vsOf(curP).find(x=>x.name===e.target.value);if(v)$("ppr").textContent=money(v.price??curP.price)}};
 /* cart */
 function save(){localStorage.setItem("mk_cart",JSON.stringify(cart));$("cc").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function cleanCart(){const ok=new Set(items().map(x=>x.k));let ch=false;for(const k of Object.keys(cart))if(!ok.has(k)){delete cart[k];ch=true}if(ch)save()}
 function capOf(k){const[id,vn]=k.split("::"),p=prods.find(x=>x.id===id);if(!p)return 99;const st=vn?(vsOf(p).find(v=>v.name===vn)||{}).stock:p.stock_qty;return st==null?99:Math.min(99,st)}
 function add(id,vn){const k=vn?id+"::"+vn:id;cart[k]=Math.min(capOf(k),(cart[k]||0)+1);save()}
 const sub=()=>items().reduce((a,x)=>a+x.price*x.n,0),ship=()=>{const seen=new Set;let t=0;for(const x of items())if(!seen.has(x.p.id)){seen.add(x.p.id);t+=Number(x.p.delivery_fee||0)}return t};
