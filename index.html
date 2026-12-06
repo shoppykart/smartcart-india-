@@ -173,7 +173,110 @@ footer.ft{text-align:left;letter-spacing:0;padding:56px 20px 30px;font-size:14px
 .rp button{background:none;border:0;font-size:32px;color:#4a4a5a;cursor:pointer;padding:0 4px;transition:transform .15s,color .15s}.rp button.on{color:var(--gold)}.rp button:active{transform:scale(.8)}
 #lb{position:fixed;inset:0;z-index:90;background:#000000f2;display:grid;place-items:center;cursor:zoom-out;animation:gi .25s ease-out}#lb img{max-width:96vw;max-height:90vh;object-fit:contain;border-radius:12px;background:#fff}
 @media(max-width:800px){.card:hover{transform:none}.card:hover .pic img{transform:none}.rv{transform:none}.view.on{animation-duration:.2s}}
+
+/* ===== SMARTCART ULTRA PREMIUM POLISH ===== */
+:root{
+ --gold:#d6b15f;--gold2:#f5dfaa;--gold3:#9f7b35;
+ --bg:#08080c;--s:#111119;--s2:#191923;--ln:#ffffff18;
+ --ink:#f7f2e8;--mu:#aaa5b2;
+ --lux-shadow:0 24px 70px #0009;
+}
+html{scroll-padding-top:100px}
+body{background:
+ radial-gradient(900px 500px at 8% 0%,#28201255,transparent 65%),
+ radial-gradient(800px 500px at 100% 30%,#251b3a33,transparent 62%),
+ var(--bg)}
+header{border-bottom-color:#d6b15f22;background:rgba(8,8,12,.94)}
+.nav{max-width:1280px;min-height:72px}
+.logo{font-size:23px;letter-spacing:2.5px;text-shadow:0 4px 24px #d6b15f22}
+.logo small{letter-spacing:4px}
+.wrap{max-width:1280px;padding-top:38px}
+.hero{min-height:70vh;gap:clamp(28px,6vw,90px)}
+.hero h1{font-size:clamp(44px,7vw,88px);letter-spacing:-2.5px;line-height:1.01}
+.hero p{font-size:15.5px;line-height:1.85}
+.hero .btn{padding:15px 30px}
+.orb{background:conic-gradient(from 220deg,#f5dfaa,#98712c,#30234a,#d6b15f,#f5dfaa);box-shadow:0 0 100px #d6b15f20,0 0 0 1px #f5dfaa33 inset}
+.orb span{background:#09090de8;border:1px solid #d6b15f44;letter-spacing:5px}
+.vals{gap:18px;margin:56px 0}
+.val{border-radius:22px;padding:27px;background:linear-gradient(145deg,#1b1a20,#101016);border-color:#d6b15f22}
+.val b{font-size:21px}
+.sec{margin:48px 0 22px}
+.sec h2{font-size:clamp(27px,3vw,36px)}
+.grid{gap:24px}
+.card{border:1px solid #ffffff13;border-radius:22px;background:linear-gradient(155deg,#1b1a22,#101016);overflow:hidden}
+.card:hover{border-color:#d6b15f88;transform:translateY(-5px)}
+.card .pic{background:radial-gradient(circle at 50% 40%,#fff,#e9e2d5);aspect-ratio:1/1.05}
+.card .ci{padding:17px 18px 20px}
+.card .ci h3{font-size:15px;letter-spacing:-.15px;min-height:2.7em}
+.pr{color:var(--gold2);font-variant-numeric:tabular-nums}
+.tg{background:#09090de8;border-color:#d6b15f55;color:#f5dfaa}
+.pill.on,.tabs button.on{background:linear-gradient(135deg,#f5dfaa,#c49a49);color:#171106}
+.btn{background:linear-gradient(135deg,#f5dfaa,#c49a49);color:#171106;font-weight:700}
+.btn.o{background:transparent;color:var(--gold2);border-color:#d6b15f99}
+.panel{border-color:#ffffff18;border-radius:24px;background:linear-gradient(150deg,#1a1922,#101016);box-shadow:var(--lux-shadow)}
+input,select,textarea{background:#171720;border-color:#ffffff20}
+input:focus,select:focus,textarea:focus{border-color:#d6b15f;box-shadow:0 0 0 4px #d6b15f1c}
+.oc{background:linear-gradient(145deg,#191821,#111118);border-color:#ffffff18}
+footer.ft{border-top:1px solid #d6b15f22;background:linear-gradient(180deg,#0a0a0f,#07070a);padding-top:64px}
+.ft .logo{margin-bottom:14px}
+.ft .fc{border-top-color:#d6b15f25}
+.ann{background:linear-gradient(90deg,#171108,#30240f,#171108);border-bottom-color:#d6b15f33}
+#toast{border-color:#d6b15f99}
+#spl{background:radial-gradient(circle at 50% 45%,#211a0e,#08080c 60%)}
+#spl .lg{letter-spacing:7px}
+#spl small{letter-spacing:9px}
+.qa{background:linear-gradient(135deg,#f5dfaa,#c49a49);box-shadow:0 8px 22px #0005}
+.hrt{border:1px solid #d6b15f33}
+.trust div{background:linear-gradient(145deg,#1c1b22,#111118);border-color:#d6b15f25}
+.sbar{border-color:#d6b15f66}
+.tab{border-color:#d6b15f44}
+.tab a.on{background:#d6b15f20;color:#f5dfaa}
+#luxTop{
+ position:fixed;right:20px;bottom:26px;z-index:28;width:46px;height:46px;
+ display:grid;place-items:center;border:1px solid #d6b15f77;border-radius:50%;
+ color:#171106;background:linear-gradient(135deg,#f5dfaa,#c49a49);
+ font:700 20px Inter,sans-serif;box-shadow:0 10px 28px #0008;
+ opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s ease;cursor:pointer
+}
+#luxTop.show{opacity:1;visibility:visible;transform:none}
+#luxInstall{
+ position:fixed;left:18px;bottom:26px;z-index:28;border:1px solid #d6b15f66;
+ border-radius:30px;padding:11px 17px;background:#17140f;color:#f5dfaa;
+ font:600 12px Inter,sans-serif;box-shadow:0 10px 28px #0008;display:none
+}
+#luxInstall.show{display:block}
+#luxNet{
+ position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:55;
+ padding:8px 16px;border:1px solid #ff7a7a66;border-radius:30px;
+ background:#241416;color:#ffd1d1;font-size:12px;box-shadow:0 8px 25px #0008;
+ display:none;white-space:nowrap
+}
+#luxNet.show{display:block}
+@media(max-width:800px){
+ .wrap{padding:20px 16px 90px}
+ .hero{padding-top:12px;min-height:0}
+ .hero h1{font-size:clamp(42px,12vw,58px);letter-spacing:-1.8px}
+ .vals{gap:12px;margin:34px 0}
+ .val{padding:20px}
+ .sec{margin:34px 0 16px}
+ .grid{gap:12px}
+ .card .ci{padding:12px 12px 15px}
+ .card .ci h3{font-size:13.5px}
+ .nav{min-height:62px}
+ #luxTop{right:16px;bottom:100px;width:42px;height:42px}
+ #luxInstall{left:14px;bottom:100px}
+ #luxNet{top:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ #luxTop,#luxInstall{transition:none}
+}
+
 </style></head><body>
+
+<div id="luxNet" role="status" aria-live="polite">You are offline. Some store features may be unavailable.</div>
+<button id="luxTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<button id="luxInstall" type="button">↓ Install SmartCart</button>
+
 <div id="spl"><div class="lg">SMARTCART<small>INDIA</small></div></div><div class="prog" id="prog"></div>
 <div class="ann"><div class="mq" id="mq"><span>Cash on delivery</span><span>Hand-picked collection</span><span>Order confirmed by phone</span><span>Authentic products only</span><span>Cash on delivery</span><span>Hand-picked collection</span><span>Order confirmed by phone</span><span>Authentic products only</span></div></div>
 <header><div class="nav"><a class="logo" href="#/">SmartCart<small>INDIA</small></a><span class="sp"></span><a class="l" href="#/shop">Shop</a><a class="l" id="wishL" href="#/wish">Saved<span class="cnt" id="wc" hidden>0</span></a><a class="l" id="bagL" href="#/cart">Bag<span class="cnt" id="cc">0</span></a><a class="l" id="acc" href="#/login">Sign in</a><a class="l on" id="admL" href="#/admin" hidden>Admin Panel</a><a class="l" id="soL" href="#" hidden>Sign out</a></div></header>
@@ -192,11 +295,12 @@ footer.ft{text-align:left;letter-spacing:0;padding:56px 20px 30px;font-size:14px
 <section class="view" id="v-reset"><div class="panel auth"><h2>New password</h2><p class="cm" style="text-align:center">Choose a new password for your account.</p><form id="rf"><label>New password</label><input id="rp" type="password" required minlength="6" autocomplete="new-password"><div class="cm" id="rerr" style="color:var(--bad);min-height:22px;margin-top:8px"></div><button class="btn" style="width:100%">Save password</button></form></div></section>
 <section class="view" id="v-order"><div id="ord"></div></section>
 <section class="view" id="v-account"><div class="sec" style="margin-top:0"><h2>My Account</h2><button class="btn o s" id="lo">Sign out</button></div><div class="panel"><div id="me" class="cm"></div></div><div class="sec"><h2 style="font-size:26px">My orders</h2></div><div id="mo"></div></section>
-<section class="view" id="v-admin"><div class="adm"><div class="side"><button id="a1" class="on">Products</button><button id="a2">Orders <span class="cnt" id="nb" hidden></span></button><button id="a5">Customers</button><button id="a6">Reports</button><button id="a3">Posters</button><button id="a4">Sign out</button></div><div>
+<section class="view" id="v-admin"><div class="adm"><div class="side"><button id="a1" class="on">Products</button><button id="a2">Orders <span class="cnt" id="nb" hidden></span></button><button id="a5">Customers</button><button id="a6">Reports</button><button id="a7">Payment Settings</button><button id="a3">Posters</button><button id="a4">Sign out</button></div><div>
 <div id="ap1"><div class="panel"><h3 id="ptitle">Add product</h3><form id="pf"><input type="hidden" id="pid"><label>Name</label><input id="pn" required maxlength="120"><div class="f2"><div><label>Category</label><input id="pc" list="cl" required maxlength="40"><datalist id="cl"></datalist></div><div><label>Brand (optional)</label><input id="pb" maxlength="60"></div></div><div class="f2"><div><label>Size / Pack / Variant</label><input id="pv" maxlength="80" placeholder="e.g. 500 ml, Size M, 128 GB"></div><div><label>Delivery charge ₹ (0 = free)</label><input id="pdl" type="number" min="0" step="0.01" value="0"></div></div><div class="f2"><div><label>Stock quantity (blank = unlimited)</label><input id="psq" type="number" min="0" step="1"></div><div><label>Your cost price ₹ (private)</label><input id="pco" type="number" min="0" step="0.01"></div></div><label>Options / variants (optional) — one per line: name | price | stock | MRP</label><textarea id="pvs" placeholder="500 ml | 99 | 20 | 129&#10;1 litre | 179 | 10 | 249"></textarea><label>Photos (up to 3 · each auto-reduced to under 70 KB)</label><input id="pp" type="file" accept="image/*" multiple><div id="pimgs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div><div class="cm" id="pnote"></div><div class="f2"><div><label>Price ₹</label><input id="pr" type="number" min="1" step="0.01" required></div><div><label>MRP ₹ (optional)</label><input id="pm" type="number" min="1" step="0.01"></div></div><label>Description</label><textarea id="pd2" maxlength="800"></textarea><label><input type="checkbox" id="ps" checked style="width:auto"> In stock</label><label><input type="checkbox" id="pfe" style="width:auto"> ★ Featured on home page (only one at a time)</label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="psave">Save</button><button type="button" class="btn o" id="pcl">Clear</button></div></form></div><div id="lowbox"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0"><button class="btn o s" id="bulkB">Bulk upload (CSV)</button><button class="btn o s" id="pex">Export products CSV</button></div><div class="panel" id="bulkBox" hidden style="margin-top:12px"><p class="cm" style="margin-top:0">Columns: name, category, brand, variant, price, mrp, stock, delivery, description. Photos baad mein Edit se lagao.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o s" id="tpl">Download template</button></div><input id="bf2" type="file" accept=".csv,text/csv" style="margin-top:10px"><div class="cm" id="bres" style="margin-top:8px"></div></div><input id="psr" placeholder="Search your products…" style="margin:16px 0 4px"><div id="plist"></div></div>
 <div id="ap2" hidden><div class="f2" style="margin-bottom:6px"><input id="osr" placeholder="Search order no, name, phone…"><select id="osf"><option value="">All status</option><option>new</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></div><button class="btn o s" id="oex">Export CSV</button> <button class="btn o s" id="oal">🔔 Order alerts</button><div id="olist"></div></div>
 <div id="ap5" hidden><div class="sec" style="margin-top:0"><h2 style="font-size:26px">Customers</h2><button class="btn o s" id="cex">Export CSV</button></div><input id="csr" placeholder="Search name, phone, email, city…"><div id="clist"></div></div>
 <div id="ap6" hidden><div class="sec" style="margin-top:0"><h2 style="font-size:26px">Sales reports</h2><select id="rr" style="width:auto"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select></div><div id="rk"></div><div class="panel" style="margin-top:14px"><h3 style="font-size:18px">Sales trend</h3><div id="rch"></div></div><div class="panel" style="margin-top:14px"><h3 style="font-size:18px">Orders by status</h3><div id="rst"></div></div><div class="panel" style="margin-top:14px"><h3 style="font-size:18px">Product sales</h3><input id="rps" placeholder="Search a product to see its sales…" style="margin:10px 0"><div id="rtp"></div></div><div class="panel" style="margin-top:14px"><h3 style="font-size:18px">Top customers</h3><div id="rtc"></div></div></div>
+<div id="ap7" hidden><div class="panel"><h2 style="font-size:25px;margin-top:0">Payment Settings</h2><p class="cm">Yahan se checkout ke COD charge aur UPI discount ko control karo. Save karne ke baad sabhi customers ke checkout par apply hoga.</p><form id="paySettingsForm"><label>UPI discount (%)</label><input id="adminUpiDiscount" type="number" min="0" max="100" step="0.01" value="5" required><label>Cash on Delivery extra charge (₹)</label><input id="adminCodCharge" type="number" min="0" max="100000" step="0.01" value="29" required><div class="cm" id="paySettingsNote" style="min-height:22px;margin:8px 0"></div><button class="btn" id="savePaySettings">Save Payment Settings</button></form></div></div>
 <div id="ap3" hidden><div class="panel"><h3 id="btitle">Add poster</h3><p class="cm">Home page par slider mein dikhega — Sale, Offer ya New Launch ke liye.</p><div id="bprev"></div>
 <form id="bf"><input type="hidden" id="bid"><div class="f2"><div><label>Label</label><select id="bt"><option>SALE</option><option>OFFER</option><option>NEW LAUNCH</option><option>FESTIVE</option><option>LIMITED TIME</option><option>TRENDING</option></select></div><div><label>Order (1 = first)</label><input id="bo" type="number" min="1" value="1"></div></div>
 <label>Heading</label><input id="bh" required maxlength="80" placeholder="Mega Sale — Up to 50% off"><label>Sub text</label><input id="bs" maxlength="140" placeholder="Only till Sunday"><div class="f2"><div><label>Button text</label><input id="bbt" maxlength="24" value="Shop now"></div><div><label>Button opens</label><select id="bl"></select></div></div>
@@ -276,22 +380,30 @@ const SKEL='<div class="sk"><i class="a"></i><i class="b"></i><i class="c"></i><
 function cleanCart(){const ok=new Set(items().map(x=>x.k));let ch=false;for(const k of Object.keys(cart))if(!ok.has(k)){delete cart[k];ch=true}if(ch)save()}
 function capOf(k){const[id,vn]=k.split("::"),p=prods.find(x=>x.id===id);if(!p)return 99;const st=vn?(vsOf(p).find(v=>v.name===vn)||{}).stock:p.stock_qty;return st==null?99:Math.min(99,st)}
 function add(id,vn){const k=vn?id+"::"+vn:id;cart[k]=Math.min(capOf(k),(cart[k]||0)+1);save()}
+// PAYMENT PRICING: change UPI_DISCOUNT_PERCENT to customize your UPI offer.
+let COD_EXTRA_CHARGE=29,UPI_DISCOUNT_PERCENT=5;
+async function loadPaymentSettings(){try{const {data,error}=await db.from("shop_settings").select("cod_extra_charge,upi_discount_percent").eq("id","payment").maybeSingle();if(error)throw error;if(data){COD_EXTRA_CHARGE=Math.max(0,Number(data.cod_extra_charge)||0);UPI_DISCOUNT_PERCENT=Math.min(100,Math.max(0,Number(data.upi_discount_percent)||0));}if($("adminCodCharge"))$("adminCodCharge").value=COD_EXTRA_CHARGE;if($("adminUpiDiscount"))$("adminUpiDiscount").value=UPI_DISCOUNT_PERCENT;if($("sum")&&location.hash.startsWith("#/checkout"))drawCheckoutSummary();}catch(e){console.warn("Payment settings could not be loaded. Run the SQL setup in README.",e.message)}}
 const sub=()=>items().reduce((a,x)=>a+x.price*x.n,0),ship=()=>{const seen=new Set;let t=0;for(const x of items())if(!seen.has(x.p.id)){seen.add(x.p.id);t+=Number(x.p.delivery_fee||0)}return t};
-const items=()=>Object.keys(cart).map(k=>{const[id,vn]=k.split("::"),p=prods.find(x=>x.id===id);if(!p||!p.in_stock)return null;if(vn){const v=vsOf(p).find(x=>x.name===vn);if(!v||!vOk(v))return null;return{k,p,vn,n:Math.min(cart[k],capOf(k)),price:Number(v.price??p.price)}}return inStock(p)?{k,p,vn:"",n:Math.min(cart[k],capOf(k)),price:Number(p.price)}:null}).filter(Boolean),sum=()=>sub()+ship();
+const items=()=>Object.keys(cart).map(k=>{const[id,vn]=k.split("::"),p=prods.find(x=>x.id===id);if(!p||!p.in_stock)return null;if(vn){const v=vsOf(p).find(x=>x.name===vn);if(!v||!vOk(v))return null;return{k,p,vn,n:Math.min(cart[k],capOf(k)),price:Number(v.price??p.price)}}return inStock(p)?{k,p,vn:"",n:Math.min(cart[k],capOf(k)),price:Number(p.price)}:null}).filter(Boolean);
+const paymentDiscount=()=>pm==="upi"?Math.round(sub()*UPI_DISCOUNT_PERCENT)/100:0;
+const paymentExtra=()=>pm==="cod"?COD_EXTRA_CHARGE:0;
+const checkoutTotal=()=>Math.max(0,sub()+ship()+paymentExtra()-paymentDiscount());
+const sum=()=>sub()+ship();
 function drawCart(){const it=items();$("cartBox").innerHTML=it.length?`<div class="two"><div>${it.map(x=>`<div class="line"><div class="pic">${pic(x.p)}</div><div><h3 style="font-size:17px">${esc(x.p.name)}</h3><div class="cm">${x.vn?esc(x.vn)+" · ":""}${money(x.price)}</div></div><div class="q"><button data-q="${esc(x.k)}" data-d="-1">−</button>${x.n}<button data-q="${esc(x.k)}" data-d="1">+</button></div></div>`).join("")}</div><div class="panel"><div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>Delivery</span><span>${ship()?money(ship()):'<span style="color:var(--ok)">Free</span>'}</span></div><div class="tot b"><span>Total</span><span>${money(sum())}</span></div><a class="btn" style="display:block;text-align:center;margin-top:16px" href="#/checkout">Checkout</a></div></div>`:'<div class="empty"><div class="e">👜</div><p>Your bag is empty.</p><a class="btn" href="#/shop">Start shopping</a></div>'}
 $("cartBox").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const id=b.dataset.q;cart[id]=(cart[id]||0)+ +b.dataset.d;if(cart[id]<=0)delete cart[id];if(cart[id]>capOf(id))cart[id]=capOf(id);save();drawCart()};
 /* ===== UPI SETTINGS: put your UPI ID below ===== */
 const UPI_ID="9332697281@axl",UPI_NAME="SmartCart India",upiOn=UPI_ID!=="YOUR_UPI_ID@bank"&&/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(UPI_ID);
 let pm="cod";
-const payX=()=>pm==="upi"?{payment_method:"upi",payment_ref:$("utr").value.trim(),payment_status:"pending"}:{};
-function payUI(){document.querySelectorAll("#pay [data-pm]").forEach(b=>b.classList.toggle("on",b.dataset.pm===pm));$("upiBox").hidden=pm!=="upi";if($("utr"))$("utr").required=pm==="upi";$("obtn").textContent=pm==="upi"?"Place order (I have paid)":"Place order"}
-function drawUpi(){$("pmu").hidden=!upiOn;if(!upiOn)pm="cod";const u=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${sum().toFixed(2)}&cu=INR&tn=${encodeURIComponent("SmartCart order")}`;let q="";try{const c=qrcode(0,"M");c.addData(u);c.make();q=c.createSvgTag(5,0)}catch{}
-$("upiBox").innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="qr">${q}</div><div style="flex:1;min-width:180px"><p class="cm" style="margin:0 0 10px">Pay <b style="color:var(--gold2)">${money(sum())}</b> to <b style="color:var(--ink)">${esc(UPI_ID)}</b></p><a class="btn s" href="${esc(u)}">Open UPI app</a></div></div><label>UTR / Transaction ID (after paying)</label><input id="utr" maxlength="30" autocomplete="off" pattern="[A-Za-z0-9]{8,30}" placeholder="12-digit UTR from your UPI app"><p class="cm" style="margin-bottom:0">Your order is confirmed once we verify the payment.</p>`;payUI()}
-$("pay").onclick=e=>{const b=e.target.closest("[data-pm]");if(!b||b.hidden)return;pm=b.dataset.pm;payUI()};
+const payX=()=>pm==="upi"?{payment_method:"upi",payment_ref:$("utr").value.trim(),payment_status:"pending"}:{payment_method:"cod"};
+function payUI(){document.querySelectorAll("#pay [data-pm]").forEach(b=>b.classList.toggle("on",b.dataset.pm===pm));$("upiBox").hidden=pm!=="upi";if($("utr"))$("utr").required=pm==="upi";$("obtn").textContent=pm==="upi"?"Place order (I have paid)":"Place order";drawCheckoutSummary()}
+function drawCheckoutSummary(){const it=items();if(!$("sum"))return;const discount=paymentDiscount(),extra=paymentExtra();$("sum").innerHTML=it.map(x=>`<div class="tot"><span>${esc(x.p.name)}${x.vn?" – "+esc(x.vn):""} × ${x.n}</span><span>${money(x.price*x.n)}</span></div>`).join("")+`<div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>Delivery</span><span>${ship()?money(ship()):"Free"}</span></div>`+(pm==="cod"?`<div class="tot"><span>Cash on Delivery charge</span><span>+${money(COD_EXTRA_CHARGE)}</span></div>`:"")+(pm==="upi"?`<div class="tot" style="color:var(--ok)"><span>UPI discount (${UPI_DISCOUNT_PERCENT}%)</span><span>−${money(discount)}</span></div>`:"")+`<div class="tot b"><span>Total payable</span><span>${money(checkoutTotal())}</span></div>`}
+function drawUpi(){$("pmu").hidden=!upiOn;if(!upiOn)pm="cod";const u=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${checkoutTotal().toFixed(2)}&cu=INR&tn=${encodeURIComponent("SmartCart order")}`;let q="";try{const c=qrcode(0,"M");c.addData(u);c.make();q=c.createSvgTag(5,0)}catch{}
+$("upiBox").innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="qr">${q}</div><div style="flex:1;min-width:180px"><p class="cm" style="margin:0 0 10px">Pay <b style="color:var(--gold2)">${money(checkoutTotal())}</b> to <b style="color:var(--ink)">${esc(UPI_ID)}</b></p><a class="btn s" href="${esc(u)}">Open UPI app</a></div></div><label>UTR / Transaction ID (after paying)</label><input id="utr" maxlength="30" autocomplete="off" pattern="[A-Za-z0-9]{8,30}" placeholder="12-digit UTR from your UPI app"><p class="cm" style="margin-bottom:0">Your order is confirmed once we verify the payment.</p>`;payUI()}
+$("pay").onclick=e=>{const b=e.target.closest("[data-pm]");if(!b||b.hidden)return;pm=b.dataset.pm;drawUpi()};
 function drawCheckout(){const it=items();if(!it.length){location.hash="#/cart";return}drawUpi();const m=user.user_metadata||{};if(!$("on").value)$("on").value=m.name||"";if(!$("oph").value)$("oph").value=m.phone||"";if(!$("oa").value)$("oa").value=m.address||"";db.from("shop_customers").select("*").eq("user_id",user.id).maybeSingle().then(({data:c})=>{if(!c)return;for(const[k,v]of[["on",c.name],["oph",c.phone],["oa",c.address],["oc",c.city],["op",c.pincode],["os",c.state]])if(v&&!$(k).value)$(k).value=v});
-$("sum").innerHTML=it.map(x=>`<div class="tot"><span>${esc(x.p.name)}${x.vn?" – "+esc(x.vn):""} × ${x.n}</span><span>${money(x.price*x.n)}</span></div>`).join("")+`<div class="tot"><span>Delivery</span><span>${ship()?money(ship()):"Free"}</span></div><div class="tot b"><span>Total</span><span>${money(sum())}</span></div>`}
+drawCheckoutSummary()}
 $("of").onsubmit=async e=>{e.preventDefault();const it=items();if(!it.length)return;const b=$("obtn");b.disabled=true;const no="MK"+Date.now().toString(36).toUpperCase();
-const{data:od,error}=await db.from("shop_orders").insert({order_no:no,user_id:user.id,items:it.map(x=>({id:x.p.id,name:x.p.name+(x.vn?" – "+x.vn:""),variant:x.vn||null,price:x.price,qty:x.n})),total:sum(),...payX(),name:$("on").value.trim(),phone:$("oph").value.trim(),address:$("oa").value.trim(),city:$("oc").value.trim(),pincode:$("op").value.trim(),state:$("os").value.trim()}).select("id").single();
+const{data:od,error}=await db.from("shop_orders").insert({order_no:no,user_id:user.id,items:it.map(x=>({id:x.p.id,name:x.p.name+(x.vn?" – "+x.vn:""),variant:x.vn||null,price:x.price,qty:x.n})),total:checkoutTotal(),...payX(),name:$("on").value.trim(),phone:$("oph").value.trim(),address:$("oa").value.trim(),city:$("oc").value.trim(),pincode:$("op").value.trim(),state:$("os").value.trim()}).select("id").single();
 b.disabled=false;if(error)return toast("Order failed: "+error.message);
 saveCust({name:$("on").value.trim(),phone:$("oph").value.trim(),address:$("oa").value.trim(),city:$("oc").value.trim(),pincode:$("op").value.trim(),state:$("os").value.trim()});cart={};save();$("dno").textContent="#"+no;$("dtr").href="#/order/"+od.id;location.hash="#/done"};
 /* auth */
@@ -304,6 +416,7 @@ b.disabled=false};
 $("fg").onclick=async e=>{e.preventDefault();const em=$("le").value.trim();if(!em)return $("lerr").textContent="Enter your email first";const{error}=await db.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});toast(error?error.message:"Reset link sent to your email")};
 $("rf").onsubmit=async e=>{e.preventDefault();const{error}=await db.auth.updateUser({password:$("rp").value});if(error)return $("rerr").textContent=error.message;$("rp").value="";toast("Password updated");location.hash="#/account"};
 $("lo").onclick=()=>db.auth.signOut();$("soL").onclick=e=>{e.preventDefault();db.auth.signOut()};
+setTimeout(loadPaymentSettings,1500);
 db.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{user=s?.user||null;
 if(user&&isAdmin()&&!sessionStorage.mkAdm){db.auth.signOut();return}if(user&&!isAdmin()&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION"))saveCust();
 $("acc").textContent=user?"Account":"Sign in";$("acc").href=user?"#/account":"#/login";$("admL").hidden=$("soL").hidden=!isAdmin();$("acc").hidden=$("bagL").hidden=$("wishL").hidden=isAdmin();drawShop();drawFeat();if(location.hash.startsWith("#/p/"))drawP(location.hash.split("/")[2]);
@@ -313,7 +426,8 @@ async function drawAccount(){const m=user.user_metadata||{};$("me").innerHTML=`<
 const{data,error}=await db.from("shop_orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});if(error){$("mo").innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}myOrders=data;
 $("mo").innerHTML=data.map(o=>`<div class="oc"><b>#${esc(o.order_no)}</b> <span class="st ${esc(o.status)}" style="float:right">${esc(o.status)}</span><div class="cm">${new Date(o.created_at).toLocaleString("en-IN")}</div><p>${(o.items||[]).map(i=>`${esc(i.name)} × ${i.qty}`).join(", ")}</p><b style="color:var(--gold2)">${money(o.total)}</b><div style="display:flex;gap:8px;margin-top:12px"><a class="btn s" href="#/order/${o.id}">Track order</a><button class="btn o s" data-inv="${o.id}">Invoice</button></div></div>`).join("")||'<div class="empty"><div class="e">📦</div>No orders yet.</div>'}
 /* admin */
-function atab(n){for(const i of[1,2,3,5,6]){$("ap"+i).hidden=n!==i;$("a"+i).classList.toggle("on",n===i)}if(n===3)drawBList()}$("a1").onclick=()=>atab(1);$("a2").onclick=()=>atab(2);$("a3").onclick=()=>atab(3);$("a4").onclick=()=>db.auth.signOut();$("a5").onclick=()=>atab(5);$("a6").onclick=()=>atab(6);
+function atab(n){for(const i of[1,2,3,5,6,7]){$("ap"+i).hidden=n!==i;$("a"+i).classList.toggle("on",n===i)}if(n===3)drawBList();if(n===7)loadPaymentSettings()}$("a1").onclick=()=>atab(1);$("a2").onclick=()=>atab(2);$("a3").onclick=()=>atab(3);$("a4").onclick=()=>db.auth.signOut();$("a5").onclick=()=>atab(5);$("a6").onclick=()=>atab(6);$("a7").onclick=()=>atab(7);
+$("paySettingsForm").onsubmit=async e=>{e.preventDefault();const b=$("savePaySettings"),note=$("paySettingsNote"),cod=Number($("adminCodCharge").value),upi=Number($("adminUpiDiscount").value);if(!Number.isFinite(cod)||cod<0||!Number.isFinite(upi)||upi<0||upi>100){note.textContent="Valid amount aur 0–100% discount enter karo.";return}b.disabled=true;note.textContent="Saving…";const {error}=await db.from("shop_settings").upsert({id:"payment",cod_extra_charge:cod,upi_discount_percent:upi,updated_at:new Date().toISOString()},{onConflict:"id"});b.disabled=false;if(error){note.textContent="Save failed. README mein diya SQL pehle Supabase mein run karo. "+error.message;return}COD_EXTRA_CHARGE=cod;UPI_DISCOUNT_PERCENT=upi;note.textContent="Settings saved. New rates checkout par apply ho gaye.";if(location.hash.startsWith("#/checkout")){drawUpi();drawCheckoutSummary()}toast("Payment settings saved")};
 let imgs=[];
 function drawImgs(){$("pimgs").innerHTML=imgs.map((u,i)=>`<div style="position:relative"><img src="${esc(u)}" alt="" style="width:84px;height:84px;object-fit:contain;background:#fff;border-radius:12px"><button type="button" data-ri="${i}" class="btn d s" style="position:absolute;top:3px;right:3px;padding:0 8px;background:#0b0b10cc">×</button></div>`).join("")}
 $("pimgs").onclick=e=>{const b=e.target.closest("[data-ri]");if(b){imgs.splice(+b.dataset.ri,1);drawImgs()}};
@@ -403,15 +517,15 @@ let myOrders=[];
 const STEPS=[["new","Placed","📝"],["confirmed","Confirmed","✔"],["shipped","Shipped","🚚"],["delivered","Delivered","🏠"]];
 async function drawOrder(id){$("ord").innerHTML='<div class="empty">Loading…</div>';const{data:o,error}=await db.from("shop_orders").select("*").eq("id",id).eq("user_id",user.id).maybeSingle();
 if(error||!o){$("ord").innerHTML='<div class="empty">Order not found. <a class="btn o s" href="#/account">My orders</a></div>';return}if(!myOrders.some(x=>x.id===o.id))myOrders.push(o);
-const cx=o.status==="cancelled",idx=STEPS.findIndex(x=>x[0]===o.status),at=o.status_at||{},sub=(o.items||[]).reduce((a,i)=>a+i.price*i.qty,0),del=Math.max(0,o.total-sub);
+const cx=o.status==="cancelled",idx=STEPS.findIndex(x=>x[0]===o.status),at=o.status_at||{},sub=(o.items||[]).reduce((a,i)=>a+i.price*i.qty,0),del=Number(o.total)-sub;
 $("ord").innerHTML=`<a class="cm" href="#/account">← My orders</a><div class="sec" style="margin-top:12px"><h2>Order #${esc(o.order_no)}</h2><span class="st ${esc(o.status)}">${esc(o.status)}</span></div>
 <div class="panel">${cx?'<p style="color:var(--bad);margin:0">This order was cancelled.</p>':`<div class="tl">${STEPS.map(([k,l,ic],i)=>{const d=at[k]||(k==="new"?o.created_at:"");return `<div class="s${i<=idx?" on":""}"><div class="d">${i<=idx?"✓":""}</div>${l}<div style="font-size:10px">${d?new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):""}</div></div>`}).join("")}</div>`}</div>
-<div class="two" style="margin-top:14px"><div class="panel"><h3 style="font-size:18px;margin-bottom:8px">Items</h3>${(o.items||[]).map(i=>`<div class="tot"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join("")}<div class="tot"><span>Delivery</span><span>${del?money(del):"Free"}</span></div><div class="tot b"><span>Total</span><span>${money(o.total)}</span></div></div>
+<div class="two" style="margin-top:14px"><div class="panel"><h3 style="font-size:18px;margin-bottom:8px">Items</h3>${(o.items||[]).map(i=>`<div class="tot"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join("")}<div class="tot"><span>Delivery / payment adjustment</span><span>${del?money(del):"Free"}</span></div><div class="tot b"><span>Total</span><span>${money(o.total)}</span></div></div>
 <div class="panel"><h3 style="font-size:18px;margin-bottom:8px">Delivery to</h3><b>${esc(o.name)}</b><div class="cm">${esc(o.phone)}</div><div class="cm">${esc([o.address,o.city,o.state,o.pincode].filter(Boolean).join(", "))}</div><p class="cm">Payment: ${o.payment_method==="upi"?"UPI"+(o.payment_status==="paid"?" · Paid":" · Verification pending"):"Cash on Delivery"}</p><button class="btn" id="invB" style="width:100%">Download invoice (PDF)</button></div></div>`;$("invB").onclick=()=>invoice(o)}
-function invoice(o){if(!o)return;const its=o.items||[],sub=its.reduce((a,i)=>a+i.price*i.qty,0),del=Math.max(0,o.total-sub);
+function invoice(o){if(!o)return;const its=o.items||[],sub=its.reduce((a,i)=>a+i.price*i.qty,0),del=Number(o.total)-sub;
 $("inv").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1 style="margin:0;font-size:26px">SmartCart India</h1><div>Invoice / Bill</div></div><div style="text-align:right">Invoice no: <b>#${esc(o.order_no)}</b><br>Date: ${new Date(o.created_at).toLocaleDateString("en-IN")}<br>Payment: ${o.payment_method==="upi"?"UPI"+(o.payment_status==="paid"?" (Paid)":" (Verification pending)"):"Cash on Delivery"}</div></div><hr><div><b>Bill to</b><br>${esc(o.name)}<br>${esc(o.phone)}<br>${esc([o.address,o.city,o.state,o.pincode].filter(Boolean).join(", "))}</div>
 <table><tr><th>#</th><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr>${its.map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.name)}</td><td class="r">${i.qty}</td><td class="r">${money(i.price)}</td><td class="r">${money(i.price*i.qty)}</td></tr>`).join("")}</table>
-<div style="text-align:right">Subtotal: ${money(sub)}<br>Delivery: ${del?money(del):"Free"}<br><b style="font-size:18px">Total: ${money(o.total)}</b></div><p style="margin-top:30px;text-align:center">Thank you for shopping with SmartCart India!</p>`;setTimeout(()=>window.print(),150)}
+<div style="text-align:right">Subtotal: ${money(sub)}<br>Delivery / payment adjustment: ${del?money(del):"Free"}<br><b style="font-size:18px">Total: ${money(o.total)}</b></div><p style="margin-top:30px;text-align:center">Thank you for shopping with SmartCart India!</p>`;setTimeout(()=>window.print(),150)}
 $("mo").onclick=e=>{const b=e.target.closest("[data-inv]");if(b)invoice(myOrders.find(o=>o.id===b.dataset.inv))};
 /* posters */
 let banners=[],bimg="",bidx=0,btm,bfile=null;
@@ -449,4 +563,61 @@ const d=e.target.closest("[data-rdel]");if(d){if(!confirm("Delete this review?")
 if(e.target.id==="rsub"&&user&&curP){const er=$("rer");if(!rsel){er.textContent="Please choose a star rating";return}e.target.disabled=true;const m=user.user_metadata||{},{error}=await db.from("shop_reviews").insert({product_id:curP.id,user_id:user.id,name:m.name||"Customer",rating:rsel,body:$("rtx").value.trim()||null});if(error){er.textContent=error.code==="23505"?"You already reviewed this product":error.message;e.target.disabled=false;return}toast("Review posted");await loadRevs();drawP(curP.id)}});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").hidden=true});
 wlSync();save();load();route();
+
+/* ===== ULTRA PREMIUM QUALITY-OF-LIFE FEATURES ===== */
+(()=>{
+ const topBtn=document.getElementById("luxTop");
+ const net=document.getElementById("luxNet");
+ const install=document.getElementById("luxInstall");
+ if(topBtn){
+  const sync=()=>topBtn.classList.toggle("show",window.scrollY>420);
+  window.addEventListener("scroll",sync,{passive:true});sync();
+  topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+ }
+ const netSync=()=>{if(net)net.classList.toggle("show",!navigator.onLine)};
+ window.addEventListener("online",netSync);window.addEventListener("offline",netSync);netSync();
+ // Install prompt is shown only when the browser confirms the app is installable.
+ let installPrompt=null;
+ window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();installPrompt=e;
+  if(install){install.classList.add("show");}
+ });
+ if(install)install.addEventListener("click",async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  try{await installPrompt.userChoice}catch(_){}
+  installPrompt=null;install.classList.remove("show");
+ });
+ window.addEventListener("appinstalled",()=>{
+  if(install)install.classList.remove("show");
+  if(typeof toast==="function")toast("SmartCart installed successfully");
+ });
+ // Keyboard shortcut: / focuses the product search when it is available.
+ window.addEventListener("keydown",e=>{
+  const t=e.target,typing=t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName));
+  if(e.key==="/"&&!typing){
+   const q=document.getElementById("q");
+   if(q&&!document.getElementById("v-shop")?.classList.contains("on")){
+    location.hash="#/shop";
+    setTimeout(()=>q.focus(),80);
+   }else if(q){e.preventDefault();q.focus()}
+  }
+ });
+ // Broken product images never leave a blank white tile.
+ document.addEventListener("error",e=>{
+  const img=e.target;
+  if(img&&img.tagName==="IMG"&&img.closest(".pic")&&!img.dataset.fallback){
+   img.dataset.fallback="1";img.style.display="none";
+   const tile=img.closest(".pic");
+   if(tile&&!tile.querySelector(".img-fallback")){
+    const f=document.createElement("span");f.className="img-fallback";f.textContent="✦";
+    f.style.cssText="font-size:54px;color:#b18b45;position:relative;z-index:1";
+    tile.appendChild(f);
+   }
+  }
+ },true);
+})();
+
 </script></body></html>
+
+<script>/* no-op */</script>
